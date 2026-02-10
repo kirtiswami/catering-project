@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AAKRUTHI Catering | Premium Catering Service</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+*{margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+:root{
+  --bg:#0b0f14;
+  --card:#0f1621;
+  --soft:#0d141e;
+  --text:#eaf1ff;
+  --muted:#a7b0c2;
+  --brand:#ffb703;
+  --brand2:#fb8500;
+  --stroke:rgba(255,255,255,.12);
+  --shadow: 0 20px 60px rgba(0,0,0,.35);
+}
+html{scroll-behavior:smooth;
+}
+body{
+  font-family:"Poppins",sans-serif;
+  background: linear-gradient(180deg, #070a0f 0%, #0b0f14 35%, #070a0f 100%);
+  color:var(--text);
+}
+
+img{width:100%;display:block;
+}
+a{text-decoration:none;color:inherit;
+}
+.container{width:min(1150px,92%);
+ margin:auto;
+}
+
+/* Topbar */
+.topbar{
+  background:rgba(255,255,255,.03);
+  border-bottom:1px solid var(--stroke);
+}
+.topbar-flex{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 0;font-size:14px;color:var(--muted);
+}
+.topbar-left span
+{
+    margin-right:15px;
+}
+.topbar-left i{
+    color:var(--brand);margin-right:6px;
+}
+.topbar-right a
+{
+    margin-left:10px;opacity:.9;
+}
+.topbar-right a:hover
+{
+    color:var(--brand);
+}
+
+/* Header / Navbar */
+.header{
+  position:sticky;top:0;z-index:999;
+  background:rgba(10,14,20,.70);
+  backdrop-filter: blur(12px);
+  border-bottom:1px solid var(--stroke);
+}
+.nav-flex{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;
+}
+.logo{
+  font-size:24px;font-weight:700;letter-spacing:.3px;
+}
+.logo span{color:var(--brand);}
+.logo .dot{color:var(--brand2);}
+
+.nav{
+  display:flex;gap:22px;
+  font-size:15px;color:var(--muted);
+}
+.nav a:hover,.nav a.active{color:var(--text);}
+.nav-actions{display:flex;align-items:center;gap:10px;}
+.hamburger{
+  display:none;
+  width:44px;height:44px;border-radius:12px;
+  border:1px solid var(--stroke);
+  background:rgba(255,255,255,.04);
+  color:var(--text);cursor:pointer;
+}
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:11px 16px;border-radius:14px;
+  border:1px solid var(--stroke);
+  transition:.25s ease;
+  font-weight:600;font-size:14px;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--brand),var(--brand2));
+  color:#111;border:none;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+.btn-outline{
+  background:rgba(255,255,255,.04);
+}
+.btn-outline:hover{border-color:rgba(255,183,3,.55);color:var(--text);transform:translateY(-2px);}
+.w100
+{
+    width:100%;justify-content:center;
+}/* Hero */
+.hero{
+  position:relative;
+  padding:70px 0 40px;
+  background:
+    radial-gradient(800px 400px at 20% 10%, rgba(255,183,3,.25), transparent 60%),
+    radial-gradient(800px 450px at 80% 25%, rgba(251,133,0,.18), transparent 55%);
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background-image:url("https://images.unsplash.com/photo-1495195134817-aeb325a55b65?q=80&w=1600&auto=format&fit=crop");
+  background-size:cover;
+  background-position:center;
+  opacity:.10;
+}
+.hero-grid{
+  position:relative;
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap:28px;
+  align-items:center;
+}
+.badge{
+    
+  display:inline-flex;align-items:center;gap:10px;
+  padding:8px 12px;border-radius:999px;
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--stroke);
+  color:var(--muted);
+  font-size:14px;
+}
+.badge i{color:var(--brand);}
+.hero-content h1{
+  font-size:44px;
+  line-height:1.15;
+  margin:14px 0 10px;
+}
+.hero-content p{
+  color:var(--muted);
+  line-height:1.8;
+}
+.highlight{
+  background:linear-gradient(135deg,var(--brand),var(--brand2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;}
+.hero-stats{
+  display:flex;gap:20px;margin-top:20px;flex-wrap:wrap;
+}
+.stat{
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--stroke);
+  padding:12px 14px;border-radius:16px;
+}
+.stat h3{font-size:20px;}
+.stat p{color:var(--muted);font-size:13px;margin-top:4px;}
+
+/* Slider Card */
+.hero-card{
+  background:rgba(15,22,33,.7);
+  border:1px solid var(--stroke);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.slider{position:relative;height:420px;}
+.slide{
+  position:absolute;inset:0;
+  opacity:0;transform:scale(1.03);
+  transition:opacity .45s ease, transform .45s ease;
+}
+.slide.active{
+  opacity:1;transform:scale(1);
+}
+.slide img{height:420px;object-fit:cover;}
+.slide-caption{
+  position:absolute;left:16px;right:16px;bottom:16px;
+  background:rgba(10,14,20,.72);
+  border:1px solid var(--stroke);
+  padding:12px 14px;border-radius:18px;
+}
+.slide-caption h3{font-size:18px;margin-bottom:2px;}
+.slide-caption p{font-size:13px;color:var(--muted);}
+
+.slider-controls{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 14px;border-top:1px solid var(--stroke);
+}
+.slider-btn{
+  width:44px;height:44px;border-radius:14px;
+  border:1px solid var(--stroke);
+  background:rgba(255,255,255,.04);
+  color:var(--text);cursor:pointer;
+  transition:.2s;
+}
+.slider-btn:hover{transform:translateY(-2px);border-color:rgba(255,183,3,.55);}
+.dots{display:flex;gap:6px;align-items:center;}
+.dotx{
+  width:10px;height:10px;border-radius:50%;
+  background:rgba(255,255,255,.22);cursor:pointer;
+}
+.dotx.active{background:linear-gradient(135deg,var(--brand),var(--brand2));
+}
+/* Strip */
+.strip{padding:26px 0 14px;}
+.strip-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+.strip-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--stroke);
+  border-radius:18px;
+  padding:16px 14px;
+}
+.strip-card i{color:var(--brand);font-size:20px;margin-bottom:8px;}
+.strip-card h4{font-size:16px;margin-bottom:4px;}
+.strip-card p{color:var(--muted);font-size:13px;line-height:1.5;}
+
+/* Sections */
+.section{padding:70px 0;}
+.soft{background:rgba(255,255,255,.02);}
+.section-head{
+  text-align:center;
+  margin-bottom:26px;
+}
+.section-head h2{font-size:32px;margin-bottom:8px;}
+.section-head p{color:var(--muted);max-width:680px;margin:auto;line-height:1.7;}
+
+.grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card{
+  background:rgba(15,22,33,.72);
+  border:1px solid var(--stroke);
+  border-radius:22px;
+  padding:22px;
+  box-shadow:0 10px 40px rgba(0,0,0,.25);
+}
+.card-icon{
+  width:52px;height:52px;border-radius:16px;
+  display:grid;place-items:center;
+  background:rgba(255,183,3,.12);
+  border:1px solid rgba(255,183,3,.25);
+  margin-bottom:10px;
+}
+.card-icon i{color:var(--brand);font-size:20px;}
+.card h3{font-size:20px;margin-bottom:8px;}
+.card p{color:var(--muted);line-height:1.7;}
+.ticklist{margin-top:12px;list-style:none;color:var(--muted);}
+.ticklist li{margin:8px 0;position:relative;padding-left:24px;}
+.ticklist li::before{
+  content:"✓";position:absolute;left:0;top:0;
+  color:var(--brand);
+  font-weight:700;
+}
+/* Menu */
+.section  h2 p{
+  text-align: center;  
+}
+/* HEADER */
+.menu-header {
+  text-align: center;
+  padding: 30px 20px;
+  color: white;
+}
+
+.menu-header h1 {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+
+.menu-filter{
+  display:flex;justify-content:center;gap:10px;
+  margin:12px 0 22px;flex-wrap:wrap;
+}
+/* FILTER BUTTONS */
+.menu-filters {
+  text-align: center;
+  margin: 40px 0;
+}
+.menu-filters button {
+  padding: 10px 20px;
+  margin: 8px;
+  border: none;
+  background: #524c4c;
+  cursor: pointer;
+  border-radius: 30px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.menu-filters button.active,
+.menu-filters button:hover {
+  background: #4a00e0;
+  color: white;
+}
+
+/* MENU GRID */
+.menu-container {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  padding: 20px;
+}
+/* MENU CARD */
+.menu-card {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  position: relative;
+  transition: transform 0.3s;
+}
+.menu-card:hover {
+  transform: translateY(-8px);
+}
+
+.menu-card h3 {
+  margin: 15px 0 8px;
+  color: #333;
+}
+.menu-card p {
+  color: #666;
+  font-size: 14px;
+}
+
+.menu-card h4 {
+  margin-top: 15px;
+  color: #544f5f;
+}
+/* TAGS */
+.tag {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: white;
+}
+.veg {
+  background: green;
+}
+
+.nonveg {
+  background: red;
+}
+/* Gallery */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.g-card{
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid var(--stroke);
+  background:rgba(255,255,255,.03);
+  box-shadow:0 10px 40px rgba(0,0,0,.22);
+}
+.g-card img{height:220px;object-fit:cover;transition:.35s;}
+.g-card:hover img{transform:scale(1.05);}
+/* Reviews */
+.review{
+  background:rgba(15,22,33,.72);
+  border:1px solid var(--stroke);
+  border-radius:22px;
+  padding:20px;
+}
+.review-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.avatar{
+  width:46px;height:46px;border-radius:16px;
+  display:grid;place-items:center;
+  background:rgba(255,183,3,.14);
+  border:1px solid rgba(255,183,3,.25);
+  font-weight:800;color:var(--brand);
+}
+.review span{color:var(--muted);font-size:12px;}
+.review p{color:var(--muted);line-height:1.7;}
+.stars{margin-top:10px;color:var(--brand);letter-spacing:2px;}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto;}
+.faq-item{
+  background:rgba(15,22,33,.72);
+  border:1px solid var(--stroke);
+  border-radius:18px;
+  margin-bottom:12px;
+  overflow:hidden;
+}
+.faq-q{
+  width:100%;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 18px;
+  background:transparent;color:var(--text);
+  border:none;cursor:pointer;
+  font-size:16px;font-weight:600;
+}
+.faq-a{
+  display:none;
+  padding:0 18px 16px;
+  color:var(--muted);line-height:1.7;
+}
+.faq-item.open .faq-a{display:block;
+}
+.faq-item.open .faq-q i{transform:rotate(180deg);
+}
+.faq-q i{transition:.25s
+}
+/* Contact */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;align-items:start;
+}
+.contact-info h2{font-size:34px;margin-bottom:10px;}
+.contact-info p{color:var(--muted);line-height:1.8;}
+.contact-cards{margin-top:16px;display:grid;gap:10px;}
+.mini{
+  display:flex;gap:12px;align-items:flex-start;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--stroke);
+  padding:14px;border-radius:18px;
+}
+.mini i{color:var(--brand);font-size:18px;margin-top:2px;}
+.mini h4{font-size:15px;margin-bottom:2px;}
+.mini p{color:var(--muted);font-size:13px;}
+
+.contact-form{
+  background:rgba(15,22,33,.72);
+  border:1px solid var(--stroke);
+  border-radius:22px;
+  padding:20px;
+}
+.contact-form h3{margin-bottom:12px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+input,select,textarea{
+  width:100%;
+  padding:12px 12px;
+  border-radius:14px;
+  border:1px solid var(--stroke);
+  background:rgba(255,255,255,.03);
+  color:var(--text);
+  outline:none;
+}
+textarea{resize:none;}
+.form-note{margin-top:10px;color:var(--brand);font-size:13px;min-height:18px;}
+/* Footer */
+.footer{
+  padding:40px 0 10px;
+  border-top:1px solid var(--stroke);
+  background:rgba(255,255,255,.02);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap:18px;
+}
+.footer h4{margin-bottom:10px;}
+.footer a{display:block;color:var(--muted);margin:8px 0;font-size:14px;}
+.footer a:hover{color:var(--text);}
+.footer-logo{font-size:24px;font-weight:800;}
+.footer-logo span{color:var(--brand2);}
+.footer-social a{display:inline-flex;margin-right:10px;}
+.copyright{
+  margin-top:18px;
+  padding-top:12px;
+  border-top:1px solid var(--stroke);
+  text-align:center;color:var(--muted);font-size:13px;
+}
+
+  </style>
+</head>
+
+<body>
+    <!-- ======= Top Bar ======= -->
+  <div class="topbar">
+    <div class="container topbar-flex">
+      <div class="topbar-left">
+        <span><i class="fa-solid fa-phone"></i> +91 9000988887</span>
+        <span><i class="fa-solid fa-envelope"></i> info@aakruthi.com</span>
+      </div>
+      <div class="topbar-right">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+  <!-- ======= Navbar ======= -->
+  <header class="header" id="header">
+    <div class="container nav-flex">
+      <a href="#" class="logo">
+        <span>AAKRU</span>THI<span class="dot">.</span>
+      </a>
+
+      <nav class="nav" id="nav">
+         <a href="/C:/Users/USER/Desktop/catering/index3.html" class="active">Home</a>
+         <a href="/C:/Users/USER/Desktop/catering/about%20us3.html">About Us</a>
+        <a href="/C:/Users/USER/Desktop/catering/services3.html">Services</a>
+        <a href="/C:/Users/USER/Desktop/catering/menu3.html">Menu</a>
+        <a href="/C:/Users/USER/Desktop/catering/gallery3.html">Gallery</a>
+        <a href="/C:/Users/USER/Desktop/catering/contact3.html">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="#contact"><i class="fa-solid fa-calendar-check"></i> Book</a>
+        <button class="hamburger" id="hamburger" aria-label="Open Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ======= Hero Section ======= -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>
+          Delicious <span class="highlight">Catering</span> That Makes
+          Every Occasion Special
+        </h1>
+
+        <p>
+          Weddings • Corporate Events • Birthday Parties • House Functions • Outdoor Catering  
+          Fresh ingredients, hygienic kitchen, expert chefs, and on-time service.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="#menu" class="btn btn-primary">
+            Explore Menu <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            Get Free Quote <i class="fa-solid fa-file-signature"></i>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <h3>8K+</h3>
+            <p>Happy Customers</p>
+          </div>
+          <div class="stat">
+            <h3>650+</h3>
+            <p>Events Served</p>
+          </div>
+          <div class="stat">
+            <h3>4.9★</h3>
+            <p>Google Rating</p>
+          </div>
+        </div>
+      </div>
+ <!-- Hero Slider Card -->
+      <div class="hero-card">
+        <div class="slider" id="slider">
+          <div class="slide active">
+            <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1600&auto=format&fit=crop" alt="Food 1">
+            <div class="slide-caption">
+              <h3>Wedding Catering</h3>
+              <p>Luxury menu & elegant setup</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1555243896-c709bfa0b564?q=80&w=1600&auto=format&fit=crop" alt="Food 2">
+            <div class="slide-caption">
+              <h3>Corporate Events</h3>
+              <p>Professional buffet & service</p>
+            </div>
+          </div>
+          <div class="slide">
+            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=1600&auto=format&fit=crop" alt="Food 3">
+            <div class="slide-caption">
+              <h3>Live Counters</h3>
+              <p>Chaat • Tandoor • Desserts</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-btn" id="prev"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="dots" id="dots"></div>
+          <button class="slider-btn" id="next"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+ <!-- ======= Features Strip ======= -->
+  <section class="strip">
+    <div class="container strip-grid">
+      <div class="strip-card">
+        <i class="fa-solid fa-shield-heart"></i>
+        <h4>Hygienic Kitchen</h4>
+        <p>High quality & safety standards</p>
+      </div>
+      <div class="strip-card">
+        <i class="fa-solid fa-bowl-food"></i>
+        <h4>Custom Menus</h4>
+        <p>Veg/Non-Veg & premium options</p>
+      </div>
+      <div class="strip-card">
+        <i class="fa-solid fa-truck-fast"></i>
+        <h4>On-Time Delivery</h4>
+        <p>Fast setup & professional staff</p>
+      </div>
+      <div class="strip-card">
+        <i class="fa-solid fa-star"></i>
+        <h4>Premium Service</h4>
+        <p>Luxury presentation & taste</p>
+      </div>
+    </div>
+  </section>
+<!-- ======= Services ======= -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <h2>Our Catering Services</h2>
+        <p>Choose the best catering plan for your event with complete support.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card reveal">
+          <div class="card-icon"><i class="fa-solid fa-heart"></i></div>
+          <h3>Wedding Catering</h3>
+          <p>Royal menu with elegant buffet and complete catering setup.</p>
+          <ul class="ticklist">
+            <li>Premium Starters</li>
+            <li>Multiple Cuisine</li>
+            <li>Live Counters</li>
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <h3>Corporate Catering</h3>
+          <p>Professional catering for meetings, office parties, & events.</p>
+          <ul class="ticklist">
+            <li>Lunch Boxes</li>
+            <li>Buffet Setup</li>
+            <li>Staff & Service</li>
+          </ul>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-icon"><i class="fa-solid fa-cake-candles"></i></div>
+          <h3>Party & Events</h3>
+          <p>Birthday, anniversary, house function, outdoor & more.</p>
+          <ul class="ticklist">
+            <li>Custom Theme Menu</li>
+            <li>Desserts + Drinks</li>
+            <li>Decor Support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ======= Menu ======= -->
+   <!-- MENU HEADER -->
+<section class="menu-header">
+  <h1>Our Catering Menu</h1>
+  <p>Delicious food for weddings, parties & corporate events</p>
+</section>
+
+  <!-- MENU FILTER -->
+<div class="menu-filters">
+  <button class="active" onclick="filterMenu('all')">All</button>
+  <button onclick="filterMenu('starter')">Starters</button>
+  <button onclick="filterMenu('main')">Main Course</button>
+  <button onclick="filterMenu('dessert')">Desserts</button>
+</div>
+
+<!-- MENU ITEMS -->
+<section class="menu-container">
+
+  <div class="menu-card starter">
+    <span class="tag veg">Veg</span>
+    <h3>Paneer Tikka</h3>
+    <p>Char-grilled cottage cheese with spices</p>
+    <h4>₹220 / plate</h4>
+  </div>
+
+  <div class="menu-card starter">
+    <span class="tag nonveg">Non-Veg</span>
+    <h3>Chicken Seekh Kebab</h3>
+    <p>Juicy minced chicken kebabs</p>
+    <h4>₹280 / plate</h4>
+  </div>
+
+  <div class="menu-card main">
+    <span class="tag veg">Veg</span>
+    <h3>Shahi Paneer</h3>
+    <p>Rich creamy gravy with Indian spices</p>
+    <h4>₹320 / plate</h4>
+  </div>
+
+  <div class="menu-card main">
+    <span class="tag nonveg">Non-Veg</span>
+    <h3>Butter Chicken</h3>
+    <p>Classic creamy tomato gravy</p>
+    <h4>₹380 / plate</h4>
+  </div>
+
+  <div class="menu-card dessert">
+    <span class="tag veg">Veg</span>
+    <h3>Gulab Jamun</h3>
+    <p>Soft milk dumplings in sugar syrup</p>
+    <h4>₹120 / plate</h4>
+  </div>
+
+</section>
+            
+   <!-- ======= Gallery ======= -->
+  <section class="section" id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <h2>Event Gallery</h2>
+        <p>Some highlights from our latest catering events.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="g-card reveal"><img src="https://images.unsplash.com/photo-1529692236671-f1dc72b92b99?q=80&w=1200&auto=format&fit=crop" alt=""></div>
+        <div class="g-card reveal"><img src="https://images.unsplash.com/photo-1555243896-c709bfa0b564?q=80&w=1200&auto=format&fit=crop" alt=""></div>
+        <div class="g-card reveal"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=1200&auto=format&fit=crop" alt=""></div>
+        <div class="g-card reveal"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?q=80&w=1200&auto=format&fit=crop" alt=""></div>
+        <div class="g-card reveal"><img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?q=80&w=1200&auto=format&fit=crop" alt=""></div>
+        <div class="g-card reveal"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=1200&auto=format&fit=crop" alt=""></div>
+      </div>
+    </div>
+  </section>
+ <!-- ======= Testimonials ======= -->
+  <section class="section soft" id="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <h2>What Clients Say</h2>
+        <p>Real feedback from happy customers.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="review reveal">
+          <div class="review-head">
+            <div class="avatar">A</div>
+            <div>
+              <h4>Ananya Sharma</h4>
+              <span>Wedding Event</span>
+            </div>
+          </div>
+          <p>“Food quality was amazing, presentation was premium. Staff was very polite.”</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <div class="review reveal">
+          <div class="review-head">
+            <div class="avatar">R</div>
+            <div>
+              <h4>Rahul Verma</h4>
+              <span>Corporate Lunch</span>
+            </div>
+          </div>
+          <p>“On-time delivery and the taste was great. Best catering service in our city.”</p>
+          <div class="stars">★★★★★</div>
+        </div>
+
+        <div class="review reveal">
+          <div class="review-head">
+            <div class="avatar">S</div>
+            <div>
+              <h4>Sneha Patel</h4>
+              <span>Birthday Party</span>
+            </div>
+          </div>
+          <p>“Live counters were the best part. Everyone enjoyed the menu a lot!”</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- ======= FAQ ======= -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers to common catering questions.</p>
+      </div>
+
+      <div class="faq">
+        <div class="faq-item reveal">
+          <button class="faq-q">
+            Can I customize the menu?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            Yes! You can fully customize menu items, cuisine, desserts, live counters, and more.
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q">
+            Do you provide staff & serving?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            Yes, we provide trained staff, buffet setup, serving, and event coordination support.
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button class="faq-q">
+            What is the minimum order?
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <div class="faq-a">
+            Minimum order depends on location and event type, usually starting from 30 guests.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ======= Contact / Booking ======= -->
+  <section class="section soft" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info reveal">
+        <h2>Book Catering Now</h2>
+        <p>Fill the form and we will contact you within 30 minutes.</p>
+
+        <div class="contact-cards">
+          <div class="mini">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <h4>Address</h4>
+              <p> Hyderabad,  India</p>
+            </div>
+          </div>
+
+          <div class="mini">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <h4>Call Us</h4>
+              <p>+919000988887</p>
+            </div>
+          </div>
+
+          <div class="mini">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <h4>Email</h4>
+              <p>info@aakruthi.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="bookingForm">
+        <h3>Get Free Quote</h3>
+
+        <div class="form-row">
+          <input type="text" id="name" placeholder="Your Name" required />
+          <input type="tel" id="phone" placeholder="Phone Number" required />
+        </div>
+
+        <div class="form-row">
+          <input type="email" id="email" placeholder="Email Address" />
+          <select id="eventType" required>
+            <option value="">Select Event Type</option>
+            <option>Wedding</option>
+            <option>Birthday</option>
+            <option>Corporate</option>
+            <option>House Party</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <input type="date" id="date" required />
+          <input type="number" id="guests" placeholder="Guests Count" required />
+        </div>
+
+        <textarea id="message" rows="4" placeholder="Event Details (Menu, Location, Time...)"></textarea>
+
+        <button class="btn btn-primary w100" type="submit">
+          Submit Request <i class="fa-solid fa-paper-plane"></i>
+        </button>
+
+        <p class="form-note" id="formNote"></p>
+      </form>
+    </div>
+  </section>
+<!-- ======= Footer ======= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <h3 class="footer-logo">AAKRUTHI<span>.</span></h3>
+        <p>Premium catering service with top taste, hygiene, and professional staff.</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#services">Services</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Booking</a>
+      </div>
+
+      <div>
+        <h4>Services</h4>
+        <a href="#">Wedding Catering</a>
+        <a href="#">Corporate Catering</a>
+        <a href="#">Live Counters</a>
+        <a href="#">Desserts & Drinks</a>
+      </div>
+
+      <div>
+        <h4>Follow</h4>
+        <div class="footer-social">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <p>© 2026 AAKRUTHI Catering. All Rights Reserved.</p>
+    </div>
+  </footer>
+ <!-- WhatsApp Floating Button -->
+  <a class="whatsapp" href="https://wa.me/919876543210" target="_blank" aria-label="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+  <!-- Scroll To Top -->
+  <button id="toTop" class="toTop" aria-label="Scroll to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
